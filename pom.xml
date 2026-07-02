@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.springfox</groupId>
   <artifactId>springfox-swagger-ui</artifactId>
@@ -16,9 +15,10 @@
   <url>https://github.com/springfox/springfox</url>
   <description>JSON API documentation for spring based applications</description>
   <scm>
-    <url>scm:git:git@github.com:springfox/springfox.git</url>
-    <connection>scm:git:git@github.com:springfox/springfox.git</connection>
-    <developerConnection>scm:git:git@github.com:springfox/springfox.git</developerConnection>
+    <connection>scm:git:springfox-springfox</connection>
+    <developerConnection>scm:git:springfox-springfox</developerConnection>
+    <url>springfox-springfox</url>
+    <tag>2.10.5-lineaje-01</tag>
   </scm>
   <licenses>
     <license>
@@ -66,4 +66,34 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
+  <contributors>
+    <contributor>
+      <name>Lineaje DepFixer</name>
+      <email>221268890+Lineaje-DepFixer@users.noreply.github.com</email>
+    </contributor>
+  </contributors>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-gpg-plugin</artifactId>
+        <version>3.2.4</version>
+        <executions>
+          <execution>
+            <id>sign-artifacts</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>sign</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <gpgArguments>
+            <arg>--pinentry-mode</arg>
+            <arg>loopback</arg>
+          </gpgArguments>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>
